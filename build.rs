@@ -233,7 +233,7 @@ fn main() {
     // compile
     let mut cc = cc::Build::new();
     cc.cpp(true);
-    cc.std("c++14");
+    cc.std("c++17");
     cc.file(cpp_path);
     cc.include("./VulkanMemoryAllocator/include");
     cc.warnings(false);
