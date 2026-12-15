@@ -94,6 +94,24 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
         Some(info.field_name.to_case(convert_case::Case::Snake))
     }
 
+    fn add_derives(&self, info: &bindgen::callbacks::DeriveInfo<'_>) -> Vec<String> {
+        let is_handle = matches!(
+            info.name,
+            "Allocator"
+                | "Allocation"
+                | "DefragmentationContext"
+                | "Pool"
+                | "VirtualAllocation"
+                | "VirtualBlock"
+        );
+
+        if is_handle {
+            vec!["Default".into()]
+        } else {
+            vec![]
+        }
+    }
+
     fn process_comment(&self, comment: &str) -> Option<String> {
         let comment = self.doc_link_regex.replace_all(&comment, "[`$item`]");
         let comment = self.doc_variant_regex.replace_all(&comment, "`VMA_$item`");
