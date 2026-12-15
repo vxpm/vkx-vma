@@ -362,7 +362,7 @@ checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
 [[package]]
 name = "vkx"
 version = "0.1.0+1.4.362"
-source = "git+https://github.com/vxpm/vkx.git#ac50a40fa04494cf872afc17b8fd5f1dad4c885e"
+source = "git+https://github.com/vxpm/vkx.git#453ad18a5859752257ef0e1423cde184826b3c93"
 dependencies = [
  "libloading 0.9.1",
  "raw-window-handle",
