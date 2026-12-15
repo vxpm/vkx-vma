@@ -130,13 +130,13 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
 
         let mut result = comment.clone().into_owned();
         for func_call in self.doc_func_regex.find_iter(&comment) {
-            let pascal = func_call
+            let snake = func_call
                 .as_str()
                 .trim_prefix("vma")
                 .trim_suffix("()")
-                .to_case(convert_case::Case::Pascal);
+                .to_case(convert_case::Case::Snake);
 
-            result = result.replace(func_call.as_str(), &format!("[`{pascal}`]"));
+            result = result.replace(func_call.as_str(), &format!("[`{snake}`]"));
         }
 
         // fix some lists
