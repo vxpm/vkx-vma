@@ -67,6 +67,30 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
         }
     }
 
+    fn enum_variant_name(
+        &self,
+        enum_name: Option<&str>,
+        original_variant_name: &str,
+        _variant_value: bindgen::callbacks::EnumVariantValue,
+    ) -> Option<String> {
+        let enum_name = enum_name?;
+        let enum_name_snake = enum_name
+            .trim_prefix("enum ")
+            .trim_suffix("FlagBits")
+            .to_case(convert_case::Case::UpperSnake);
+
+        let unprefixed_name = original_variant_name
+            .trim_prefix(&enum_name_snake)
+            .replace("_FLAG_", "_");
+        let clean_name = unprefixed_name.trim_prefix("_").trim_suffix("_BIT");
+
+        Some(clean_name.into())
+    }
+
+    fn field_name(&self, info: bindgen::callbacks::FieldInfo<'_>) -> Option<String> {
+        Some(info.field_name.to_case(convert_case::Case::Snake))
+    }
+
     fn process_comment(&self, comment: &str) -> Option<String> {
         let comment = self.doc_link_regex.replace_all(&comment, "[`$item`]");
         let comment = self.doc_variant_regex.replace_all(&comment, "`VMA_$item`");
@@ -133,6 +157,12 @@ fn bindgen(input: &Path, output: &Path) {
         .blocklist_item("Vk.*")
         .blocklist_item("VMA_.*")
         .blocklist_item("PFN_vk.*")
+        .blocklist_item("VmaAllocationCreateFlags")
+        .blocklist_item("VmaAllocatorCreateFlags")
+        .blocklist_item("VmaDefragmentationFlags")
+        .blocklist_item("VmaPoolCreateFlags")
+        .blocklist_item("VmaVirtualAllocationCreateFlags")
+        .blocklist_item("VmaVirtualBlockCreateFlags")
         .rustified_enum("VmaMemoryUsage")
         .rustified_enum("VmaDefragmentationMoveOperation")
         .bitfield_enum("VmaAllocatorCreateFlagBits")
@@ -147,6 +177,7 @@ fn bindgen(input: &Path, output: &Path) {
         .new_type_alias("Pool")
         .new_type_alias("VirtualAllocation")
         .new_type_alias("VirtualBlock")
+        .no_partialeq("VmaDeviceMemoryCallbacks")
         .array_pointers_in_arguments(true)
         .derive_default(true)
         .derive_eq(true)
@@ -155,6 +186,7 @@ fn bindgen(input: &Path, output: &Path) {
         .generate_cstr(true)
         .impl_debug(true)
         .prepend_enum_name(false)
+        .translate_enum_integer_types(true)
         .use_core()
         .parse_callbacks(Box::new(ParseCallbacks::new()))
         .generate()

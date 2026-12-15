@@ -21,7 +21,7 @@ type VkDevice = vkx::DeviceHandle;
 type VkDeviceMemory = vkx::DeviceMemory;
 type VkDeviceSize = vkx::DeviceSize;
 type VkExternalMemoryHandleTypeFlagsKHR = vkx::ExternalMemoryHandleTypeFlagsKHR;
-type VkFlags = u32;
+// type VkFlags = u32;
 // type VkFormat = vkx::Format;
 type VkImage = vkx::Image;
 type VkImageCreateInfo = vkx::ImageCreateInfo;
@@ -75,5 +75,12 @@ type PFN_vkGetPhysicalDeviceProperties2KHR = Option<vkx::FnGetPhysicalDeviceProp
 type PFN_vkInvalidateMappedMemoryRanges = Option<vkx::FnInvalidateMappedMemoryRanges>;
 type PFN_vkMapMemory = Option<vkx::FnMapMemory>;
 type PFN_vkUnmapMemory = Option<vkx::FnUnmapMemory>;
+
+type AllocationCreateFlags = AllocationCreateFlagBits;
+type AllocatorCreateFlags = AllocatorCreateFlagBits;
+type DefragmentationFlags = DefragmentationFlagBits;
+type PoolCreateFlags = PoolCreateFlagBits;
+type VirtualAllocationCreateFlags = VirtualAllocationCreateFlagBits;
+type VirtualBlockCreateFlags = VirtualBlockCreateFlagBits;
 
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
