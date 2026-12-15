@@ -60,9 +60,12 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
                     .trim_prefix("Vma")
                     .into(),
             ),
-            bindgen::callbacks::ItemKind::Function => {
-                Some(item_info.name.trim_prefix("vma").into())
-            }
+            bindgen::callbacks::ItemKind::Function => Some(
+                item_info
+                    .name
+                    .trim_prefix("vma")
+                    .to_case(convert_case::Case::Snake),
+            ),
             _ => None,
         }
     }
