@@ -16,6 +16,7 @@ struct ParseCallbacks {
     doc_ref_regex: Regex,
     doc_deprecated_regex: Regex,
     doc_warning_regex: Regex,
+    doc_note_regex: Regex,
     doc_func_regex: Regex,
 }
 
@@ -30,6 +31,7 @@ impl ParseCallbacks {
         let doc_ref_regex = Regex::new(r"\\ref (?<item>[\w]*)").unwrap();
         let doc_deprecated_regex = Regex::new(r"\\deprecated").unwrap();
         let doc_warning_regex = Regex::new(r"\\warning").unwrap();
+        let doc_note_regex = Regex::new(r"\\note").unwrap();
         let doc_func_regex = Regex::new(r"vma([\w]*)\(\)").unwrap();
 
         Self {
@@ -42,6 +44,7 @@ impl ParseCallbacks {
             doc_ref_regex,
             doc_deprecated_regex,
             doc_warning_regex,
+            doc_note_regex,
             doc_func_regex,
         }
     }
@@ -78,6 +81,7 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
         let comment = self
             .doc_warning_regex
             .replace_all(&comment, "> **WARNING**");
+        let comment = self.doc_note_regex.replace_all(&comment, "> **NOTE**:");
 
         let mut result = comment.clone().into_owned();
         for func_call in self.doc_func_regex.find_iter(&comment) {
@@ -90,6 +94,8 @@ impl bindgen::callbacks::ParseCallbacks for ParseCallbacks {
             result = result.replace(func_call.as_str(), &format!("[`{pascal}`]"));
         }
 
+        // fix some lists
+        let result = result.replace("-#", "- ");
         Some(result)
     }
 }
